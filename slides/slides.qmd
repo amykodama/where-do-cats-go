@@ -480,15 +480,17 @@ Interesting data discoveries
 ::: {.column width="60%"}
 ```{r}
 #| fig-height: 5.2
-leaflet(featured_track, options = leafletOptions(maxZoom = 16), width = "100%", height = 440) |>
-  addProviderTiles(providers$Esri.WorldGrayCanvas) |>
+leaflet(featured_track, options = leafletOptions(maxZoom = 19), width = "100%", height = 440) |>
+  addProviderTiles(providers$Esri.WorldGrayCanvas,
+                   options = providerTileOptions(maxNativeZoom = 16, maxZoom = 19)) |>
   addPolylines(lng = ~lon, lat = ~lat, weight = 1.5, opacity = 0.4, color = "#666666") |>
   addPolylines(data = filter(featured_track, trip_id == featured$longest_trip_id),
                lng = ~lon, lat = ~lat, weight = 4, color = "#ec4647") |>
   addCircleMarkers(lng = ~lon, lat = ~lat, radius = 4, stroke = FALSE, fillOpacity = 0.8,
                    fillColor = ~if_else(daylight, "#f2a600", "#6a4ce2")) |>
   addLegend("bottomright", colors = c("#f2a600", "#6a4ce2", "#ec4647"),
-            labels = c("Day", "Night", "Longest trip"), opacity = 1)
+            labels = c("Day", "Night", "Longest trip"), opacity = 1) |>
+  fitBounds(min(featured_track$lon), min(featured_track$lat), max(featured_track$lon), max(featured_track$lat))
 ```
 :::
 
