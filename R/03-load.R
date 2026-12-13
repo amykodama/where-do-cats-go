@@ -28,7 +28,8 @@ cats_app <- dbGetQuery(con, "
          CASE WHEN max_from_home_m > 50000 THEN 1 ELSE 0 END AS unusual_track,
          RANK() OVER (PARTITION BY country ORDER BY km_per_day DESC) AS country_rank_km_per_day
   FROM cats
-  ORDER BY country, country_rank_km_per_day;")
+  ORDER BY country, country_rank_km_per_day;") |>
+  mutate(across(c(fixed, hunts, inside_overnight, food_dry, food_wet, food_other), as.logical))
 
 dbWriteTable(con, "cats_app", cats_app, overwrite = TRUE)
 
