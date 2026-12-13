@@ -191,3 +191,19 @@ $code-block-bg: #fff4cc;
 .reveal .small-text {
   font-size: 0.6em;
 }
+
+.reveal .columns {
+  display: flex;
+  gap: 1.6em;
+}
+
+.reveal .reading,
+.reveal .takeaway,
+.reveal .cat-card {
+  hyphens: auto;
+  text-align: justify;
+}
+
+.reveal .reading strong {
+  color: #de6a8c;
+}
