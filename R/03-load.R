@@ -86,12 +86,48 @@ cat_names <- dbGetQuery(con, "
   GROUP BY REGEXP_REPLACE(name, '[0-9]+$', '')
   ORDER BY name_rank, name;")
 
+prey_distribution <- dbGetQuery(con, "
+  SELECT country,
+         CASE WHEN prey_per_month = 0 THEN 'None'
+              WHEN prey_per_month < 1 THEN 'Less than 1'
+              WHEN prey_per_month < 4 THEN '1 to 3'
+              WHEN prey_per_month < 8 THEN '4 to 7'
+              ELSE '8 or more' END AS prey_band,
+         COUNT(*) AS n_cats,
+         ROUND(COUNT(*) * 100 / SUM(COUNT(*)) OVER (PARTITION BY country), 1) AS pct_cats
+  FROM cats_app
+  WHERE prey_per_month IS NOT NULL
+  GROUP BY country, prey_band
+  ORDER BY country, prey_band;")
+
+green_summary <- dbGetQuery(con, "
+  SELECT country,
+         CASE WHEN green_pct_500m < 25 THEN 'Under 25%'
+              WHEN green_pct_500m < 50 THEN '25 to 50%'
+              WHEN green_pct_500m < 75 THEN '50 to 75%'
+              ELSE '75% or more' END AS green_band,
+         COUNT(*) AS n_cats,
+         COUNT(prey_per_month) AS n_prey,
+         ROUND(AVG(prey_per_month), 2) AS avg_prey_per_month,
+         ROUND(AVG(hunts) * 100, 1) AS pct_hunters,
+         ROUND(AVG(roam_radius_m), 1) AS avg_roam_radius_m
+  FROM cats_app
+  WHERE unusual_track = 0
+  GROUP BY country, green_band
+  ORDER BY country, green_band;")
+
 dbDisconnect(con)
 
-dir.create("app/data", recursive = TRUE, showWarnings = FALSE)
-write_csv(cats_app, "app/data/cats.csv")
-write_csv(gps, "app/data/gps.csv.gz")
-write_csv(country_summary, "app/data/country-summary.csv")
-write_csv(hourly_activity, "app/data/hourly-activity.csv")
-write_csv(weather_activity, "app/data/weather-activity.csv")
-write_csv(cat_names, "app/data/cat-names.csv")
+output_files <- list("cats.csv" = cats_app,
+                     "gps.csv.gz" = gps,
+                     "country-summary.csv" = country_summary,
+                     "hourly-activity.csv" = hourly_activity,
+                     "weather-activity.csv" = weather_activity,
+                     "cat-names.csv" = cat_names,
+                     "prey-distribution.csv" = prey_distribution,
+                     "green-summary.csv" = green_summary)
+
+for (folder in c("app/data", "slides/data")) {
+  dir.create(folder, recursive = TRUE, showWarnings = FALSE)
+  iwalk(output_files, ~ write_csv(.x, file.path(folder, .y)))
+}
