@@ -8,8 +8,8 @@ STAT 440: Statistical Data Management, Fall 2026, University of Illinois Urbana-
 
 | Product | Source | Link |
 |---|---|---|
-| Interactive Shiny dashboard | `app/app.R` | coming soon |
-| Quarto slideshow | `slides/slides.qmd` | coming soon |
+| Interactive Shiny dashboard | `app/app.R` | [Open the dashboard](https://01a26d7e-ac9d-c868-d2df-20c7071c440b.share.connect.posit.cloud/) |
+| Quarto slideshow | `slides/slides.qmd` | [Open the slides](https://01a26d7f-79ee-36f4-5e56-978e3119f305.share.connect.posit.cloud/) |
 
 ## Project structure
 
