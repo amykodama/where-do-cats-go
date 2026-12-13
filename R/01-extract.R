@@ -69,3 +69,67 @@ if (!file.exists(weather_path)) {
     unnest(weather)
   write_csv(weather, weather_path)
 }
+
+osm_agent <- user_agent("where-do-cats-go-student-project/1.0")
+
+get_place <- function(lat, lon) {
+  response <- RETRY("GET", "https://nominatim.openstreetmap.org/reverse",
+                    query = list(lat = lat, lon = lon, format = "jsonv2", zoom = 14, addressdetails = 1),
+                    osm_agent, times = 5, pause_base = 2)
+  stop_for_status(response)
+  Sys.sleep(1.1)
+  parsed <- fromJSON(content(response, as = "text", encoding = "UTF-8"))
+  as_tibble(parsed$address) |>
+    select(any_of(c("suburb", "neighbourhood", "quarter", "city", "town", "village", "hamlet",
+                    "municipality", "county", "state", "country"))) |>
+    mutate(place_type = parsed$addresstype)
+}
+
+places_path <- "data/raw/places/nominatim-reverse.csv"
+
+if (!file.exists(places_path)) {
+  dir.create(dirname(places_path), recursive = TRUE, showWarnings = FALSE)
+  places <- cat_sites |>
+    mutate(place = map2(lat, lon, get_place)) |>
+    select(source_country, animal_id, place) |>
+    unnest(place)
+  write_csv(places, places_path)
+}
+
+worldcover_url <- "/vsicurl/https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_"
+
+worldcover_tile <- function(lat, lon) {
+  sprintf("%s%02d%s%03d",
+          if_else(lat >= 0, "N", "S"), abs(floor(lat / 3) * 3),
+          if_else(lon >= 0, "E", "W"), abs(floor(lon / 3) * 3))
+}
+
+count_land_cover <- function(raster, lat, lon) {
+  lon_buffer <- 0.0046 / cos(lat * pi / 180)
+  window <- terra::crop(raster, terra::ext(lon - lon_buffer, lon + lon_buffer, lat - 0.0046, lat + 0.0046))
+  terra::as.data.frame(window, xy = TRUE) |>
+    set_names(c("x", "y", "land_cover")) |>
+    filter(sqrt(((x - lon) * cos(lat * pi / 180))^2 + (y - lat)^2) * 111320 <= 500) |>
+    count(land_cover, name = "n_pixels")
+}
+
+dir.create("data/raw/places/worldcover", recursive = TRUE, showWarnings = FALSE)
+
+cat_sites |>
+  mutate(tile = worldcover_tile(lat, lon),
+         path = file.path("data/raw/places/worldcover", paste0(tile, ".csv"))) |>
+  filter(!file.exists(path)) |>
+  group_split(tile) |>
+  walk(function(tile_cats) {
+    raster <- terra::rast(paste0(worldcover_url, tile_cats$tile[1], "_Map.tif"))
+    tile_cats |>
+      mutate(land_cover = map2(lat, lon, ~ count_land_cover(raster, .x, .y))) |>
+      select(source_country, animal_id, land_cover) |>
+      unnest(land_cover) |>
+      write_csv(tile_cats$path[1])
+  })
+
+list.files("data/raw/places/worldcover", full.names = TRUE) |>
+  map(~ read_csv(.x, show_col_types = FALSE)) |>
+  list_rbind() |>
+  write_csv("data/raw/places/worldcover-500m.csv")
