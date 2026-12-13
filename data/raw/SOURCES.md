@@ -24,6 +24,14 @@ Files were downloaded through the repository's REST API:
 | Pet Cats New Zealand.csv | c8dd0f37-a3ef-44ff-99a0-9dd3b655961c |
 | Pet Cats New Zealand-reference-data.csv | 2b347ffd-bfec-4ee0-8b47-344252f48682 |
 
+## Other sources pulled by `R/01-extract.R`
+
+| Output | Source | License |
+|---|---|---|
+| `weather/open-meteo-hourly.csv` | Open-Meteo Historical Weather API, one call per cat | CC BY 4.0 |
+| `places/nominatim-reverse.csv` | OpenStreetMap Nominatim reverse geocoding at suburb level, one call per cat | ODbL |
+| `places/worldcover-500m.csv` | ESA WorldCover 10 m 2021 v200, land cover pixels within 500 m of each home | CC BY 4.0 |
+
 ## Citations
 
 Study:
@@ -37,6 +45,13 @@ Data packages:
 > Roetman P, Tindle H (2020) Data from: The small home ranges and large local ecological impacts of pet cats [Australia]. Movebank Data Repository. https://doi.org/10.5441/001/1.289p5s77
 
 > Kikillus H, Woods L (2019) Data from: The small home ranges and large local ecological impacts of pet cats [New Zealand]. Movebank Data Repository. https://doi.org/10.5441/001/1.8q8m8q2f
+
+Other data:
+> Zippenfenig P (2023) Open-Meteo.com Weather API. https://open-meteo.com
+
+> OpenStreetMap contributors. Nominatim. Open Database License. https://www.openstreetmap.org/copyright
+
+> Zanaga D, et al. (2022) ESA WorldCover 10 m 2021 v200. https://doi.org/10.5281/zenodo.7254221
 
 ## Quirks found on first inspection
 
