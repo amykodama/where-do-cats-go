@@ -405,7 +405,7 @@ ETL methods
 -   **Interactive charts** with `ggplot2` and `plotly`, maps with `leaflet`, and searchable tables with `DT`.
 -   **Design choices:** a colorblind-safe palette, log scales for skewed distances, medians instead of means, and a plain-language summary under every chart.
 
-Dashboard and code: [github.com/amykodama/where-do-cats-go](https://github.com/amykodama/where-do-cats-go)
+[Open the interactive dashboard](https://01a26d7e-ac9d-c868-d2df-20c7071c440b.share.connect.posit.cloud/) and explore every cat yourself.
 
 ## Bringing prey home is normal
 
@@ -653,9 +653,11 @@ Conclusions
 Questions and references
 :::
 
-**Dashboard and code:** [github.com/amykodama/where-do-cats-go](https://github.com/amykodama/where-do-cats-go)
+**Interactive dashboard:** [explore all 930 cats](https://01a26d7e-ac9d-c868-d2df-20c7071c440b.share.connect.posit.cloud/)
 
-::: {.muted style="font-size: 0.55em;"}
+**Code and data pipeline:** [github.com/amykodama/where-do-cats-go](https://github.com/amykodama/where-do-cats-go)
+
+::: {.muted style="font-size: 0.75em;"}
 Kays R, Dunn RR, Parsons AW, Mcdonald B, Perkins T, Powers S, Shell L, McDonald JL, Cole H, Kikillus H, Woods L, Tindle H, Roetman P (2020). The small home ranges and large local ecological impacts of pet cats. *Animal Conservation*. doi:10.1111/acv.12563
 
 Movebank Data Repository: Pet Cats United Kingdom, United States, Australia, and New Zealand (CC0).
