@@ -1,0 +1,7 @@
+country,n_cats,n_points,avg_roam_radius_m,avg_km_per_day,pct_hunters,avg_prey_per_month,avg_hrs_indoors,rank_km_per_day
+United States,149,76539,130.2,1.45,75.9,4.2,10.6,1
+United Kingdom,102,18984,147.5,0.8,88,3.7,11.9,2
+New Zealand,232,29548,127.1,0.58,83.1,5.2,12.2,3
+Denmark,2,702,187,0.48,100,4,8,4
+Australia,442,63427,187.9,0.47,82,3,10.8,5
+Canada,1,718,41.4,0.23,100,4,11,6
