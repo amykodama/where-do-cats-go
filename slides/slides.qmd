@@ -480,7 +480,7 @@ Interesting data discoveries
 ::: {.column width="60%"}
 ```{r}
 #| fig-height: 5.2
-leaflet(featured_track, options = leafletOptions(maxZoom = 19), width = "100%", height = 440) |>
+leaflet(featured_track, options = leafletOptions(maxZoom = 19), width = "100%", height = 400) |>
   addProviderTiles(providers$Esri.WorldGrayCanvas,
                    options = providerTileOptions(maxNativeZoom = 16, maxZoom = 19)) |>
   addPolylines(lng = ~lon, lat = ~lat, weight = 1.5, opacity = 0.4, color = "#666666") |>

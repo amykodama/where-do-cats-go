@@ -17,7 +17,7 @@ $code-block-bg: #fff4cc;
   border-radius: 999px;
   color: #1b64be;
   display: block;
-  font-size: 0.5em;
+  font-size: 0.6em;
   width: fit-content;
   font-weight: 800;
   letter-spacing: 0.08em;
@@ -46,14 +46,14 @@ $code-block-bg: #fff4cc;
 
 .reveal .stat-label {
   color: #666666;
-  font-size: 0.65em;
+  font-size: 0.85em;
 }
 
 .reveal .takeaway {
   background: #ffffff;
   border: 2px solid #e8f1fc;
   border-radius: 16px;
-  font-size: 0.75em;
+  font-size: 0.9em;
   padding: 0.5em 0.9em;
 }
 
@@ -79,7 +79,7 @@ $code-block-bg: #fff4cc;
 }
 
 .reveal table {
-  font-size: 0.6em;
+  font-size: 0.75em;
 }
 
 .reveal pre {
@@ -116,12 +116,30 @@ $code-block-bg: #fff4cc;
 }
 
 .reveal #title-slide .quarto-title-authors {
-  justify-content: flex-start;
+  display: block;
+  margin: 1em 0 0;
+  padding: 0;
 }
 
 .reveal #title-slide .quarto-title-author {
+  margin: 0;
+  padding: 0;
   text-align: left;
-  width: 100%;
+}
+
+.reveal #title-slide .quarto-title-author-name,
+.reveal #title-slide .quarto-title-affiliation,
+.reveal #title-slide .date {
+  font-size: 1em;
+  margin: 0.1em 0 0;
+  padding: 0;
+  text-align: left;
+}
+
+.reveal #title-slide .quarto-title-affiliation,
+.reveal #title-slide .date {
+  color: #8a7262;
+  font-style: italic;
 }
 
 .reveal .backgrounds > .slide-background:first-child .slide-background-content {
@@ -145,7 +163,7 @@ $code-block-bg: #fff4cc;
 
 .reveal .photo-caption {
   color: #8a7a6a;
-  font-size: 0.55em;
+  font-size: 0.7em;
   text-align: center;
 }
 
@@ -162,7 +180,7 @@ $code-block-bg: #fff4cc;
   border-radius: 16px;
   box-sizing: border-box;
   flex: 1;
-  font-size: 0.6em;
+  font-size: 0.75em;
   padding: 0.6em 0.8em;
 }
 
@@ -181,7 +199,7 @@ $code-block-bg: #fff4cc;
 }
 
 .reveal .reading {
-  font-size: 0.68em;
+  font-size: 0.85em;
 }
 
 .reveal .reading p {
@@ -189,7 +207,7 @@ $code-block-bg: #fff4cc;
 }
 
 .reveal .small-text {
-  font-size: 0.6em;
+  font-size: 0.85em;
 }
 
 .reveal .columns {
@@ -198,8 +216,7 @@ $code-block-bg: #fff4cc;
 }
 
 .reveal .reading,
-.reveal .takeaway,
-.reveal .cat-card {
+.reveal .takeaway {
   hyphens: auto;
   text-align: justify;
 }
