@@ -89,11 +89,14 @@ ui <- page_navbar(
   title = tags$span(paw_icon, "Where Do Cats Go?"),
   window_title = "Where Do Cats Go?",
   fillable = FALSE,
-  theme = bs_theme(version = 5, primary = "#257de0", bg = "#fffaf5", fg = "#191919",
-                   base_font = font_google("Nunito"), heading_font = font_google("Nunito"),
+  theme = bs_theme(version = 5, primary = "#257de0", bg = "#fffbea", fg = "#3d2c22",
+                   base_font = font_google("Schoolbell"), heading_font = font_google("Fontdiner Swanky"),
+                   font_scale = 1.1, "headings-color" = "#de6a8c",
                    "card-bg" = "#ffffff", "card-border-radius" = "16px"),
   header = tags$style(HTML("
-    .summary { background: #f5f7fa; border-radius: 8px; padding: 12px 16px; margin-top: 8px; }
+    .navbar-brand, .card-header { color: #de6a8c; font-family: 'Fontdiner Swanky', Georgia, serif; }
+    .card-header { font-size: 1.15rem; }
+    .summary { background: #fffbea; border-radius: 8px; padding: 12px 16px; margin-top: 8px; }
     .guess { color: #666666; font-style: italic; margin: 8px 0 0; }
     .cat-cluster div { width: 42px; height: 42px; border-radius: 50%; background: rgba(37, 125, 224, 0.9);
                        border: 2px solid #ffffff; color: #ffffff; font-weight: 700;
