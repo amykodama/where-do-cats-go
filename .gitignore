@@ -1,0 +1,22 @@
+# R and RStudio
+.Rproj.user/
+.Rhistory
+.RData
+.Ruserdata
+.Renviron
+
+# macOS
+.DS_Store
+
+# Raw downloads are large; rebuild with R/01-extract.R
+data/raw/*
+!data/raw/SOURCES.md
+
+# Course handouts
+final-portfolio-details.*
+
+# Rendered and deployment output
+*_files/
+*.html
+.quarto/
+rsconnect/
