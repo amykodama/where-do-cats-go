@@ -555,7 +555,7 @@ Interesting data discoveries
 
 ```{r}
 #| fig-width: 6.2
-#| fig-height: 3.4
+#| fig-height: 3.1
 typical |>
   mutate(setting = factor(setting, levels = settings)) |>
   ggplot(aes(x = setting, y = roam_radius_m)) +
@@ -567,11 +567,11 @@ typical |>
 :::
 
 ::: {.column width="50%"}
-**Prey by share of green land within 500 m**
+**Prey by green land within 500 m**
 
 ```{r}
 #| fig-width: 6.2
-#| fig-height: 3.4
+#| fig-height: 3.1
 by_green |>
   mutate(green_band = factor(green_band, levels = c("Under 25%", "25 to 50%", "50 to 75%", "75% or more"))) |>
   ggplot(aes(x = green_band, y = avg_prey)) +

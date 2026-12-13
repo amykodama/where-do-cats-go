@@ -1,7 +1,7 @@
 /*-- scss:defaults --*/
-@import url("https://fonts.googleapis.com/css2?family=Fontdiner+Swanky&family=Schoolbell&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Fontdiner+Swanky&family=Playpen+Sans:wght@400;600&display=swap");
 
-$font-family-sans-serif: "Schoolbell", "Comic Sans MS", cursive;
+$font-family-sans-serif: "Playpen Sans", "Comic Sans MS", cursive;
 $presentation-heading-font: "Fontdiner Swanky", "Georgia", serif;
 $presentation-heading-font-weight: 400;
 $presentation-heading-color: #de6a8c;
@@ -62,7 +62,7 @@ $code-block-bg: #fff4cc;
   box-sizing: border-box;
   border: 2px solid #ffe2d1;
   border-radius: 20px;
-  font-size: 0.8em;
+  font-size: 0.72em;
   padding: 0.6em 1em;
 }
 
@@ -207,7 +207,7 @@ $code-block-bg: #fff4cc;
 }
 
 .reveal .small-text {
-  font-size: 0.85em;
+  font-size: 0.78em;
 }
 
 .reveal .columns {
