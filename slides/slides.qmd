@@ -1,0 +1,664 @@
+---
+title: "Where Do Cats Go?"
+subtitle: "What GPS collars on 930 pet cats reveal about roaming, hunting, and the mouse at the cat door"
+author: "Amy Kodama"
+institute: "STAT 440: Statistical Data Management, Fall 2026, University of Illinois Urbana-Champaign"
+date: today
+date-format: "MMMM D, YYYY"
+title-slide-attributes:
+  data-background-image: images/cat-rug.jpg
+  data-background-size: cover
+format:
+  revealjs:
+    theme: [simple, custom.scss]
+    width: 1280
+    height: 720
+    slide-number: true
+    transition: fade
+    footer: "Where Do Cats Go? | Amy Kodama | STAT 440"
+execute:
+  echo: false
+  warning: false
+  message: false
+editor: visual
+---
+
+```{r}
+library(tidyverse)
+library(scales)
+library(leaflet)
+library(knitr)
+
+opts_chunk$set(dev.args = list(bg = "transparent"))
+
+main_countries <- c("United States", "United Kingdom", "Australia", "New Zealand")
+settings <- c("City", "Town", "Village or rural")
+
+country_colors <- c("United States" = "#257de0",
+                    "United Kingdom" = "#f47230",
+                    "Australia" = "#00b894",
+                    "New Zealand" = "#f2a600")
+
+prey_colors <- c("None" = "#c8c8c8",
+                 "Less than 1" = "#84b9f3",
+                 "1 to 3" = "#519ced",
+                 "4 to 7" = "#2370cd",
+                 "8 or more" = "#0f4a96")
+
+cats <- read_csv("data/cats.csv", show_col_types = FALSE)
+gps <- read_csv("data/gps.csv.gz", show_col_types = FALSE)
+country_summary <- read_csv("data/country-summary.csv", show_col_types = FALSE)
+hourly_activity <- read_csv("data/hourly-activity.csv", show_col_types = FALSE)
+weather_activity <- read_csv("data/weather-activity.csv", show_col_types = FALSE)
+prey_distribution <- read_csv("data/prey-distribution.csv", show_col_types = FALSE)
+green_summary <- read_csv("data/green-summary.csv", show_col_types = FALSE)
+
+typical <- cats |>
+  filter(unusual_track == 0, country %in% main_countries)
+
+slide_theme <- theme_minimal(base_size = 18) +
+  theme(panel.grid.minor = element_blank(),
+        panel.grid.major.x = element_blank(),
+        legend.position = "top",
+        plot.title.position = "plot",
+        plot.background = element_rect(fill = "transparent", color = NA),
+        legend.background = element_rect(fill = "transparent", color = NA))
+
+with_the <- function(country) {
+  if_else(country %in% c("United States", "United Kingdom"), paste("the", country), country)
+}
+
+prey_known <- cats |>
+  filter(!is.na(prey_per_month))
+
+pct_hunters <- percent(mean(cats$hunts, na.rm = TRUE))
+pct_any_prey <- percent(mean(prey_known$prey_per_month > 0))
+pct_weekly <- percent(mean(prey_known$prey_per_month >= 4))
+median_prey <- median(prey_known$prey_per_month)
+median_radius <- round(median(typical$roam_radius_m))
+
+country_peaks <- hourly_activity |>
+  filter(country %in% main_countries) |>
+  group_by(country) |>
+  slice_max(pct_away_from_home, n = 1, with_ties = FALSE) |>
+  ungroup()
+
+weekly_by_country <- prey_known |>
+  filter(country %in% main_countries) |>
+  group_by(country) |>
+  summarize(weekly = mean(prey_per_month >= 4)) |>
+  arrange(desc(weekly))
+
+radius_by_country <- typical |>
+  group_by(country) |>
+  summarize(radius = median(roam_radius_m)) |>
+  arrange(radius)
+pct_over_1km <- percent(mean(typical$roam_radius_m > 1000), accuracy = 0.1)
+
+by_setting <- typical |>
+  mutate(setting = factor(setting, levels = settings)) |>
+  group_by(setting) |>
+  summarize(n = n(), radius = median(roam_radius_m), green = median(green_pct_500m))
+rural_countries <- typical |>
+  filter(setting == "Village or rural") |>
+  count(country, sort = TRUE)
+
+by_green <- green_summary |>
+  filter(country %in% main_countries) |>
+  group_by(green_band) |>
+  summarize(avg_prey = weighted.mean(avg_prey_per_month, n_prey, na.rm = TRUE), n_cats = sum(n_cats))
+prey_low_green <- round(by_green$avg_prey[by_green$green_band == "Under 25%"], 1)
+prey_high_green <- round(by_green$avg_prey[by_green$green_band == "75% or more"], 1)
+
+indoor <- typical |>
+  filter(!is.na(hrs_indoors))
+rho_indoor <- cor(indoor$hrs_indoors, indoor$roam_radius_m, method = "spearman")
+radius_inside <- indoor |>
+  group_by(mostly_inside = hrs_indoors >= 12) |>
+  summarize(radius = median(roam_radius_m))
+
+by_rain <- weather_activity |>
+  filter(country %in% main_countries) |>
+  group_by(rain) |>
+  summarize(dist = weighted.mean(avg_dist_home_m, n_points), n = sum(n_points))
+
+featured <- cats |>
+  filter(cat_id == "uk-tommy")
+featured_track <- gps |>
+  filter(cat_id == featured$cat_id)
+```
+
+## A mouse at Thanksgiving
+
+::: kicker
+Narrative
+:::
+
+::: columns
+::: {.column width="56%"}
+Over Thanksgiving in New Jersey, I watched a cat with access to the outdoors carry a live mouse through its cat door.
+
+The mouse got loose in the house in the middle of the holiday, and the family said it happens all the time.
+
+::: takeaway
+Is that normal cat behavior? How often does it happen? And where do cats go when they leave the house?
+:::
+:::
+
+::: {.column width="44%"}
+![](images/cat-door.jpg){.photo fig-alt="A gray Scottish Fold cat looking through a glass door above a cat flap"}
+
+[The cat door that started this project]{.photo-caption}
+:::
+:::
+
+## Why it matters
+
+::: kicker
+Narrative
+:::
+
+-   Pet cats live alongside people in huge numbers, and many of them hunt.
+-   Owners see what comes back through the cat door, but not where their cat went or how far.
+-   A 2020 study put GPS collars on hundreds of volunteers' pet cats in six countries to measure exactly that (Kays et al., 2020).
+-   Knowing what normal looks like helps owners decide on cat doors, night curfews, and how worried to be about the next mouse.
+
+## Questions
+
+::: kicker
+Narrative
+:::
+
+1.  How often do pet cats bring prey home?
+2.  How far from home do cats actually go, and when?
+3.  Do cats in cities, towns, and rural areas behave differently?
+4.  Do green land, time indoors, or weather change how far cats roam?
+
+## Data sources
+
+::: kicker
+Data description
+:::
+
+| Source | What it provides | Access |
+|------------------------|------------------------------|------------------|
+| Movebank Data Repository, Pet Cats UK, US, Australia, New Zealand | A GPS fix every 3 minutes for about a week, plus an owner survey | Four CSV downloads, CC0 |
+| Open-Meteo Historical Weather API | Hourly temperature, rain, wind, cloud cover, and daylight | REST API, one call per cat |
+| OpenStreetMap Nominatim | Neighborhood, town, and setting around each home | REST API, one call per cat |
+| ESA WorldCover 2021 | Satellite land cover at 10 m: trees, grass, cropland, buildings | Cloud raster read with terra, CC BY 4.0 |
+
+## Variables
+
+::: kicker
+Data description
+:::
+
+::: columns
+::: {.column width="50%"}
+**One row per cat (930)**
+
+-   Country, neighborhood, setting
+-   Age, sex, spayed or neutered
+-   Hunts, prey per month, hours indoors (owner survey)
+-   Share of green land within 500 m
+-   Roaming radius, km per day, longest trip, busiest day
+:::
+
+::: {.column width="50%"}
+**One row per GPS point (192,982)**
+
+-   Timestamp, latitude, longitude
+-   Distance from home, step distance
+-   Sun-based hour of day, trip number
+-   Temperature, rain, wind, cloud cover, daylight
+:::
+:::
+
+## Data size
+
+::: kicker
+Data description
+:::
+
+::: columns
+::: {.column width="33%"}
+[2.14 million]{.stat}
+
+[raw GPS rows, about 300 MB]{.stat-label}
+:::
+
+::: {.column width="33%"}
+[`r comma(nrow(gps))`]{.stat}
+
+[GPS points marked valid by the researchers]{.stat-label}
+:::
+
+::: {.column width="33%"}
+[`r comma(nrow(cats))`]{.stat}
+
+[cats in `r n_distinct(cats$country)` countries]{.stat-label}
+:::
+:::
+
+```{r}
+cats |>
+  count(country, sort = TRUE, name = "Cats") |>
+  left_join(gps |> left_join(select(cats, cat_id, country), by = "cat_id") |> count(country, name = "GPS points"),
+            by = "country") |>
+  mutate(`GPS points` = comma(`GPS points`)) |>
+  rename(Country = country) |>
+  kable()
+```
+
+## Data limitations
+
+::: kicker
+Data description
+:::
+
+-   Owners volunteered their cats, so these are not a random sample of pet cats.
+-   Hunting, prey, and hours indoors are owner-reported, and owners only see prey that comes home.
+-   Each cat was tracked for about a week, in different seasons in different countries.
+-   Denmark and Canada have only three cats, so comparisons use the four main countries.
+-   Weather is modeled on a 10 km grid, and the place data describe 2021 and today, not 2013 to 2017.
+
+## The ETL pipeline
+
+::: kicker
+ETL methods
+:::
+
+ETL stands for **extract, transform, load**: get the raw data, clean and reshape it, then store it where the products can use it. Each step is one R script.
+
+::: pipeline
+::: stage
+[Extract]{.stage-title}
+
+`01-extract.R`
+
+Movebank GPS and surveys, Open-Meteo weather, Nominatim neighborhoods, ESA WorldCover land cover
+:::
+
+::: arrow
+→
+:::
+
+::: stage
+[Transform]{.stage-title}
+
+`02-transform.R`
+
+Keep valid points, parse survey text, build new features, join everything by cat and hour
+:::
+
+::: arrow
+→
+:::
+
+::: stage
+[Load]{.stage-title}
+
+`03-load.R`
+
+MySQL database and SQL summary tables, saved as CSV for the products
+:::
+
+::: arrow
+→
+:::
+
+::: stage
+[Share]{.stage-title}
+
+GitHub and Posit Connect Cloud
+
+This Quarto slideshow and the Shiny dashboard
+:::
+:::
+
+## Extracting
+
+::: kicker
+ETL methods
+:::
+
+-   Downloaded eight Movebank CSV files, about 300 MB, through the repository's API.
+-   Called two web APIs with `httr` and `jsonlite`, pausing between calls to respect rate limits.
+-   Read satellite land cover around each home with `terra`, straight from the cloud without downloading whole files.
+
+``` r
+response <- RETRY("GET", "https://archive-api.open-meteo.com/v1/archive",
+                  query = list(latitude = lat, longitude = lon,
+                               start_date = start_date, end_date = end_date,
+                               hourly = "temperature_2m,precipitation,wind_speed_10m,cloud_cover,is_day",
+                               timezone = "GMT"),
+                  times = 5, pause_base = 2)
+fromJSON(content(response, as = "text", encoding = "UTF-8"))$hourly
+```
+
+## Transforming: messy survey answers
+
+::: kicker
+ETL methods
+:::
+
+The owner survey was packed into free-text columns:
+
+``` text
+"Hunt: Yes; prey_p_month: 12.5"        "11 years"
+"hrs_indoors: 12.5; n_cats: 2; Food: Dry- Yes, Wet- Yes, Other- No"
+```
+
+``` r
+extract_field <- function(text, key) {
+  str_trim(str_match(text, paste0(key, ":\\s*([^;]*)"))[, 2])
+}
+
+prey_per_month = parse_number(extract_field(`animal-comments`, "prey_p_month"), na = c("", "N/A"))
+```
+
+Also: kept only valid GPS points, fixed cats filed under the wrong country, and renamed hyphenated columns.
+
+## Transforming: new features
+
+::: kicker
+ETL methods
+:::
+
+-   **Home:** the median of each cat's locations.
+-   **Distance from home** and **step distance** between fixes, using `lag()` within each cat.
+-   **Sun-based hour:** clock time shifted by longitude, so noon is when the sun is highest everywhere.
+-   **Trips:** runs of points more than 50 m from home, giving each cat's longest trip and busiest day.
+-   **Joins:** hourly weather by cat and hour, plus neighborhood and land cover by cat.
+
+``` r
+mutate(away = dist_home_m > 50,
+       trip_start = away & (is.na(lag(away)) | !lag(away) | gap_min > 30),
+       trip_id = if_else(away, cumsum(trip_start), NA))
+```
+
+## Loading
+
+::: kicker
+ETL methods
+:::
+
+-   Loaded the clean tables into a MySQL database with `DBI`, `RMariaDB`, and `dbWriteTable()`.
+-   Built every summary table with SQL: joins, `CASE WHEN`, `GROUP_CONCAT`, and window functions.
+-   Wrote the results to CSV for the dashboard and these slides, versioned in GitHub.
+
+``` sql
+SELECT *,
+       CASE WHEN max_from_home_m > 50000 THEN 1 ELSE 0 END AS unusual_track,
+       RANK() OVER (PARTITION BY country ORDER BY km_per_day DESC) AS country_rank_km_per_day
+FROM cats
+ORDER BY country, country_rank_km_per_day;
+```
+
+## Visualizations
+
+::: kicker
+ETL methods
+:::
+
+-   **Shiny dashboard** with `bslib` cards: a searchable map of every home, cat profiles, and one card per question.
+-   **Interactive charts** with `ggplot2` and `plotly`, maps with `leaflet`, and searchable tables with `DT`.
+-   **Design choices:** a colorblind-safe palette, log scales for skewed distances, medians instead of means, and a plain-language summary under every chart.
+
+Dashboard and code: [github.com/amykodama/where-do-cats-go](https://github.com/amykodama/where-do-cats-go)
+
+## Bringing prey home is normal
+
+::: kicker
+Interesting data discoveries
+:::
+
+::: columns
+::: {.column width="60%"}
+```{r}
+#| fig-width: 7.6
+#| fig-height: 5.2
+prey_distribution |>
+  filter(country %in% main_countries) |>
+  mutate(prey_band = factor(prey_band, levels = names(prey_colors))) |>
+  ggplot(aes(x = pct_cats, y = fct_reorder(country, pct_cats * (prey_band == "None"), .fun = sum, .desc = TRUE),
+             fill = fct_rev(prey_band))) +
+  geom_col(width = 0.65) +
+  scale_fill_manual(values = prey_colors, breaks = names(prey_colors)) +
+  guides(fill = guide_legend(nrow = 2)) +
+  labs(x = "% of cats in each country", y = NULL, fill = "Prey per month") +
+  slide_theme +
+  theme(panel.grid.major.y = element_blank(), panel.grid.major.x = element_line())
+```
+:::
+
+::: {.column .reading width="40%"}
+**How to read it:** each bar is every cat in one country, split by how much prey owners say comes home in a month. Gray means none, and darker blue means more.
+
+**What it means:** in every country, most cats bring something home. Overall `r pct_any_prey` of cats bring prey home and `r pct_weekly` do it about weekly or more. `r weekly_by_country$country[1]` cats bring home the most, with `r percent(weekly_by_country$weekly[1])` at weekly or more. The Thanksgiving mouse was completely normal.
+:::
+:::
+
+## Most cats stay close to home
+
+::: kicker
+Interesting data discoveries
+:::
+
+::: columns
+::: {.column width="60%"}
+```{r}
+#| fig-width: 7.6
+#| fig-height: 5.2
+typical |>
+  ggplot(aes(x = fct_reorder(country, roam_radius_m), y = roam_radius_m)) +
+  geom_boxplot(outlier.shape = NA, fill = "#cce3fd", color = "#1b64be", width = 0.5) +
+  geom_jitter(width = 0.15, height = 0, size = 1.2, alpha = 0.25, color = "#8a8a8a") +
+  geom_point(data = featured, size = 5, color = "#f47230") +
+  annotate("text", x = featured$country, y = featured$roam_radius_m, label = "Tommy",
+           hjust = -0.35, size = 6, fontface = "bold", color = "#f47230") +
+  scale_y_log10(labels = label_comma()) +
+  labs(x = NULL, y = "Roaming radius (m)") +
+  slide_theme
+```
+:::
+
+::: {.column .reading width="40%"}
+**How to read it:** each gray dot is one cat. Its height is the distance it stays within 95% of the time. The blue box holds the middle half of cats, and the axis jumps by 10 times at each line.
+
+**What it means:** half of all cats stay within `r median_radius` m of home, about the length of a football field. Only `r pct_over_1km` roam past 1 km. Cats in `r with_the(last(radius_by_country$country))` roam farthest, but every country looks alike: a cat's world is a handful of neighboring yards.
+:::
+:::
+
+## Meet Tommy
+
+::: kicker
+Interesting data discoveries
+:::
+
+::: columns
+::: {.column width="60%"}
+```{r}
+#| fig-height: 5.2
+leaflet(featured_track, options = leafletOptions(maxZoom = 16), width = "100%", height = 440) |>
+  addProviderTiles(providers$Esri.WorldGrayCanvas) |>
+  addPolylines(lng = ~lon, lat = ~lat, weight = 1.5, opacity = 0.4, color = "#666666") |>
+  addPolylines(data = filter(featured_track, trip_id == featured$longest_trip_id),
+               lng = ~lon, lat = ~lat, weight = 4, color = "#ec4647") |>
+  addCircleMarkers(lng = ~lon, lat = ~lat, radius = 4, stroke = FALSE, fillOpacity = 0.8,
+                   fillColor = ~if_else(daylight, "#f2a600", "#6a4ce2")) |>
+  addLegend("bottomright", colors = c("#f2a600", "#6a4ce2", "#ec4647"),
+            labels = c("Day", "Night", "Longest trip"), opacity = 1)
+```
+:::
+
+::: {.column .cat-card width="38%"}
+[Tommy's week]{.card-title}
+
+-   `r featured$age_years`-year-old hunter in `r featured$neighborhood`, `r featured$country`
+-   Brings home about `r featured$prey_per_month` prey a month
+-   Stays within `r round(featured$roam_radius_m)` m of home
+-   Longest trip: `r featured$longest_trip_km` km in `r featured$longest_trip_minutes` minutes
+-   `r percent(featured$pct_night)` of his points were at night
+
+Each dot on the map is one GPS fix. Tommy is a busy hunter who almost never leaves his own street.
+:::
+:::
+
+## Each country keeps its own schedule
+
+::: kicker
+Interesting data discoveries
+:::
+
+```{r}
+#| fig-width: 12
+#| fig-height: 3.6
+hourly_activity |>
+  filter(country %in% main_countries) |>
+  ggplot(aes(x = solar_hour, y = pct_away_from_home, color = country)) +
+  geom_line(linewidth = 1) +
+  geom_point(data = country_peaks, size = 3.5) +
+  geom_text(data = country_peaks, aes(label = paste0("peak ", solar_hour, ":00")),
+            vjust = -1, size = 5, color = "#191919") +
+  facet_wrap(~country, nrow = 1) +
+  scale_y_continuous(expand = expansion(mult = c(0.05, 0.3))) +
+  scale_x_continuous(breaks = c(0, 12), labels = c("midnight", "noon"), expand = expansion(mult = 0.12)) +
+  scale_color_manual(values = country_colors) +
+  coord_cartesian(clip = "off") +
+  labs(x = "Hour of the day, set by the sun", y = "% away from home") +
+  slide_theme +
+  theme(legend.position = "none")
+```
+
+::: columns
+::: {.column .reading width="50%"}
+**How to read it:** each panel is one country. The line shows what share of GPS points were more than 50 m from home at each hour.
+:::
+
+::: {.column .reading width="50%"}
+**What it means:** there is no single cat schedule. US cats are out most at night, while Australian and New Zealand cats are out most in the afternoon. Owners keeping cats in overnight would produce this pattern.
+:::
+:::
+
+## Does where a cat lives matter?
+
+::: kicker
+Interesting data discoveries
+:::
+
+::: columns
+::: {.column width="50%"}
+**Roaming radius by setting**
+
+```{r}
+#| fig-width: 6.2
+#| fig-height: 3.4
+typical |>
+  mutate(setting = factor(setting, levels = settings)) |>
+  ggplot(aes(x = setting, y = roam_radius_m)) +
+  geom_boxplot(outlier.shape = NA, fill = "#cce3fd", color = "#1b64be", width = 0.5) +
+  scale_y_log10(labels = label_comma()) +
+  labs(x = NULL, y = "Roaming radius (m)") +
+  slide_theme
+```
+:::
+
+::: {.column width="50%"}
+**Prey by share of green land within 500 m**
+
+```{r}
+#| fig-width: 6.2
+#| fig-height: 3.4
+by_green |>
+  mutate(green_band = factor(green_band, levels = c("Under 25%", "25 to 50%", "50 to 75%", "75% or more"))) |>
+  ggplot(aes(x = green_band, y = avg_prey)) +
+  geom_col(width = 0.6, fill = "#00b894") +
+  geom_text(aes(label = round(avg_prey, 1)), vjust = -0.4, size = 6) +
+  scale_y_continuous(expand = expansion(mult = c(0, 0.15))) +
+  labs(x = NULL, y = "Prey per month") +
+  slide_theme
+```
+:::
+:::
+
+::: {.reading .small-text}
+**What it means:** rural cats roam farther (median `r round(by_setting$radius[3])` m) than city cats (`r round(by_setting$radius[1])` m), and cats with the most green land around home bring back the most prey (`r prey_high_green` a month vs `r prey_low_green`). More open land seems to mean more room and more mice. One caution: most rural cats live in `r with_the(rural_countries$country[1])` and `r with_the(rural_countries$country[2])`, so country and setting overlap.
+:::
+
+## Indoor time and weather matter less
+
+::: kicker
+Interesting data discoveries
+:::
+
+::: columns
+::: {.column width="50%"}
+[`r round(radius_inside$radius[radius_inside$mostly_inside])` m vs `r round(radius_inside$radius[!radius_inside$mostly_inside])` m]{.stat}
+
+[median roaming radius for cats indoors 12 or more hours a day vs fewer]{.stat-label}
+
+::: reading
+**What it means:** time indoors barely changes how far a cat goes once it is out (rank correlation `r round(rho_indoor, 2)`). A cat that is out less still visits the same few yards.
+:::
+:::
+
+::: {.column width="50%"}
+[`r round(by_rain$dist[by_rain$rain == "Rain"])` m vs `r round(by_rain$dist[by_rain$rain == "Dry"])` m]{.stat}
+
+[average distance from home in rainy vs dry hours]{.stat-label}
+
+::: reading
+**What it means:** rain makes almost no difference. It rained during only `r percent(by_rain$n[by_rain$rain == "Rain"] / sum(by_rain$n))` of GPS points, and cats stayed about as close to home either way.
+:::
+:::
+:::
+
+## Implications
+
+::: kicker
+Conclusions
+:::
+
+-   A mouse at the cat door is ordinary: `r pct_hunters` of owners say their cat hunts, and `r pct_weekly` see prey weekly or more.
+-   Cats stay close to home. Most spend their time within about `r median_radius` m, so whatever they hunt comes from their own neighborhood.
+-   There is no single cat schedule: US cats roam most at night, while Australian and New Zealand cats roam most in the afternoon.
+
+## Recommendations
+
+::: kicker
+Conclusions
+:::
+
+-   **For owners who want fewer surprise mice:** watch when your own cat goes out. A curfew only helps if it covers those hours, and in the US data that is the middle of the night.
+-   **For a fair comparison:** use medians and log scales, since a few wandering cats distort averages.
+-   **For future collars:** record prey with cameras or diaries instead of relying only on what owners notice.
+
+## Future work
+
+::: kicker
+Conclusions
+:::
+
+-   Track the same cats across seasons to separate country from season.
+-   Model prey per month against age, indoor time, setting, and green space together.
+-   Add roads and traffic near each home, since cars are a major danger for outdoor cats.
+-   Recruit cats from more countries, including more homes in New Jersey.
+
+## Thank you
+
+::: kicker
+Questions and references
+:::
+
+**Dashboard and code:** [github.com/amykodama/where-do-cats-go](https://github.com/amykodama/where-do-cats-go)
+
+::: {.muted style="font-size: 0.55em;"}
+Kays R, Dunn RR, Parsons AW, Mcdonald B, Perkins T, Powers S, Shell L, McDonald JL, Cole H, Kikillus H, Woods L, Tindle H, Roetman P (2020). The small home ranges and large local ecological impacts of pet cats. *Animal Conservation*. doi:10.1111/acv.12563
+
+Movebank Data Repository: Pet Cats United Kingdom, United States, Australia, and New Zealand (CC0).
+
+Zippenfenig P (2023). Open-Meteo.com Weather API. OpenStreetMap contributors, Open Database License.
+
+Zanaga D, et al. (2022). ESA WorldCover 10 m 2021 v200. doi:10.5281/zenodo.7254221
+:::

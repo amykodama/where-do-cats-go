@@ -1,0 +1,193 @@
+/*-- scss:defaults --*/
+@import url("https://fonts.googleapis.com/css2?family=Fontdiner+Swanky&family=Schoolbell&display=swap");
+
+$font-family-sans-serif: "Schoolbell", "Comic Sans MS", cursive;
+$presentation-heading-font: "Fontdiner Swanky", "Georgia", serif;
+$presentation-heading-font-weight: 400;
+$presentation-heading-color: #3d2c22;
+$presentation-font-size-root: 32px;
+$body-bg: #fffbea;
+$body-color: #3d2c22;
+$link-color: #257de0;
+$code-block-bg: #fff4cc;
+
+/*-- scss:rules --*/
+.reveal .kicker {
+  background: #e8f1fc;
+  border-radius: 999px;
+  color: #1b64be;
+  display: block;
+  font-size: 0.5em;
+  width: fit-content;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  margin-bottom: 0.4em;
+  padding: 0.15em 0.9em 0.15em 2.2em;
+  position: relative;
+  text-transform: uppercase;
+}
+
+.reveal .kicker::before {
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cg fill='%23257de0'%3E%3Cellipse cx='50' cy='68' rx='22' ry='18'/%3E%3Cellipse cx='21' cy='43' rx='9' ry='12' transform='rotate(-20 21 43)'/%3E%3Cellipse cx='39' cy='25' rx='9' ry='12' transform='rotate(-8 39 25)'/%3E%3Cellipse cx='61' cy='25' rx='9' ry='12' transform='rotate(8 61 25)'/%3E%3Cellipse cx='79' cy='43' rx='9' ry='12' transform='rotate(20 79 43)'/%3E%3C/g%3E%3C/svg%3E") no-repeat center / contain;
+  content: "";
+  height: 1.1em;
+  left: 0.7em;
+  position: absolute;
+  top: 0.25em;
+  width: 1.1em;
+}
+
+.reveal .stat {
+  color: #257de0;
+  font-size: 1.9em;
+  font-weight: 800;
+  line-height: 1.1;
+}
+
+.reveal .stat-label {
+  color: #666666;
+  font-size: 0.65em;
+}
+
+.reveal .takeaway {
+  background: #ffffff;
+  border: 2px solid #e8f1fc;
+  border-radius: 16px;
+  font-size: 0.75em;
+  padding: 0.5em 0.9em;
+}
+
+.reveal .cat-card {
+  background: #ffffff;
+  box-sizing: border-box;
+  border: 2px solid #ffe2d1;
+  border-radius: 20px;
+  font-size: 0.8em;
+  padding: 0.6em 1em;
+}
+
+.reveal .card-title {
+  color: #f47230;
+  display: block;
+  font-family: "Fontdiner Swanky", Georgia, serif;
+  font-size: 1.2em;
+  margin-bottom: 0.3em;
+}
+
+.reveal .muted {
+  color: #666666;
+}
+
+.reveal table {
+  font-size: 0.6em;
+}
+
+.reveal pre {
+  border-radius: 12px;
+}
+
+.reveal pre code {
+  font-size: 0.85em;
+  max-height: none;
+}
+
+.reveal .slide-number,
+.reveal .footer {
+  color: #8a8a8a;
+}
+
+.reveal .progress span {
+  background: #f47230;
+}
+
+.reveal .slides section#title-slide {
+  text-align: left;
+}
+
+.reveal #title-slide h1,
+.reveal #title-slide .subtitle,
+.reveal #title-slide .quarto-title-authors {
+  max-width: 62%;
+  text-align: left;
+}
+
+.reveal #title-slide h1 {
+  font-size: 2em;
+}
+
+.reveal #title-slide .quarto-title-authors {
+  justify-content: flex-start;
+}
+
+.reveal #title-slide .quarto-title-author {
+  text-align: left;
+  width: 100%;
+}
+
+.reveal .backgrounds > .slide-background:first-child .slide-background-content {
+  border: 10px solid #ffffff;
+  border-radius: 50%;
+  box-shadow: 0 10px 30px rgba(61, 44, 34, 0.15);
+  height: min(30vw, 54vh);
+  left: auto;
+  right: 8vw;
+  top: 50%;
+  transform: translateY(-50%);
+  width: min(30vw, 54vh);
+}
+
+.reveal img.photo {
+  border: 8px solid #ffffff;
+  border-radius: 20px;
+  box-shadow: 0 10px 30px rgba(61, 44, 34, 0.15);
+  max-height: 410px;
+}
+
+.reveal .photo-caption {
+  color: #8a7a6a;
+  font-size: 0.55em;
+  text-align: center;
+}
+
+.reveal .pipeline {
+  align-items: stretch;
+  display: flex;
+  gap: 0.4em;
+  margin-top: 0.6em;
+}
+
+.reveal .pipeline .stage {
+  background: #ffffff;
+  border: 2px solid #e8f1fc;
+  border-radius: 16px;
+  box-sizing: border-box;
+  flex: 1;
+  font-size: 0.6em;
+  padding: 0.6em 0.8em;
+}
+
+.reveal .pipeline .stage-title {
+  color: #f47230;
+  display: block;
+  font-family: "Fontdiner Swanky", Georgia, serif;
+  font-size: 1.5em;
+  margin-bottom: 0.3em;
+}
+
+.reveal .pipeline .arrow {
+  align-self: center;
+  color: #f47230;
+  font-size: 1.4em;
+}
+
+.reveal .reading {
+  font-size: 0.68em;
+}
+
+.reveal .reading p {
+  margin-bottom: 0.6em;
+}
+
+.reveal .small-text {
+  font-size: 0.6em;
+}

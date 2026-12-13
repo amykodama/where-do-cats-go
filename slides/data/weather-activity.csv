@@ -1,0 +1,61 @@
+country,rain,light,temperature_band,n_points,avg_dist_home_m,avg_speed_m_per_min
+Australia,Dry,Day,Cold,1724,53.4,7.47
+Australia,Dry,Day,Mild,10510,53.3,7.82
+Australia,Dry,Day,Warm,5880,65.5,7.87
+Australia,Dry,Night,Cold,6382,57.6,8.25
+Australia,Dry,Night,Mild,10862,62.5,8.63
+Australia,Dry,Night,Warm,1398,37.5,7.12
+Australia,Rain,Day,Cold,153,89.2,7.62
+Australia,Rain,Day,Mild,1478,58.1,7.88
+Australia,Rain,Day,Warm,257,83.1,7.39
+Australia,Rain,Night,Cold,194,43.2,8.37
+Australia,Rain,Night,Mild,1021,43.8,7.83
+Australia,Rain,Night,Warm,83,34.7,8.7
+Canada,Dry,Day,Cold,220,15.6,5.41
+Canada,Dry,Day,Mild,4,29.8,8.1
+Canada,Dry,Night,Cold,323,14.8,4.97
+Canada,Dry,Night,Mild,3,18.9,3.1
+Canada,Rain,Day,Cold,8,32.1,9.36
+Canada,Rain,Day,Mild,2,8.6,3.61
+Canada,Rain,Night,Cold,3,20.1,5.41
+Canada,Rain,Night,Mild,3,16.6,10.04
+Denmark,Dry,Day,Cold,107,78.1,9.29
+Denmark,Dry,Day,Mild,28,52.6,7.23
+Denmark,Dry,Night,Cold,219,78.6,8.02
+Denmark,Dry,Night,Mild,15,71.6,10.57
+Denmark,Rain,Day,Cold,1,34.9,7.05
+Denmark,Rain,Night,Cold,30,102.4,10.74
+New Zealand,Dry,Day,Cold,536,52.3,8.14
+New Zealand,Dry,Day,Mild,7421,71.8,8.03
+New Zealand,Dry,Day,Warm,1149,72,8.37
+New Zealand,Dry,Night,Cold,1335,58.5,8.26
+New Zealand,Dry,Night,Mild,4693,60.5,7.61
+New Zealand,Dry,Night,Warm,9,66.7,6.97
+New Zealand,Rain,Day,Cold,274,46.7,7.33
+New Zealand,Rain,Day,Mild,1717,96.6,8.36
+New Zealand,Rain,Day,Warm,93,59.8,7.15
+New Zealand,Rain,Night,Cold,274,68.4,7.65
+New Zealand,Rain,Night,Mild,1015,74.8,7.99
+New Zealand,Rain,Night,Warm,5,29.9,6.5
+United Kingdom,Dry,Day,Cold,84,34.7,7.94
+United Kingdom,Dry,Day,Mild,4187,53.8,7.63
+United Kingdom,Dry,Day,Warm,176,82.6,7.47
+United Kingdom,Dry,Night,Cold,422,53.7,8.08
+United Kingdom,Dry,Night,Mild,5076,70.2,8.05
+United Kingdom,Rain,Day,Cold,22,39.2,10.47
+United Kingdom,Rain,Day,Mild,1994,44.6,7.25
+United Kingdom,Rain,Day,Warm,22,172.8,6.87
+United Kingdom,Rain,Night,Cold,231,24.8,6.73
+United Kingdom,Rain,Night,Mild,1036,65.8,7.05
+United States,Dry,Day,Cold,3101,39.5,8.58
+United States,Dry,Day,Mild,2705,48.6,8.57
+United States,Dry,Day,Warm,7370,42.3,9.08
+United States,Dry,Night,Cold,6465,52.9,8.91
+United States,Dry,Night,Mild,6146,55.7,9.7
+United States,Dry,Night,Warm,8801,41.3,9.22
+United States,Rain,Day,Cold,482,36.3,7.88
+United States,Rain,Day,Mild,954,33.5,6.22
+United States,Rain,Day,Warm,1500,38.3,9.88
+United States,Rain,Night,Cold,1101,40.9,9.44
+United States,Rain,Night,Mild,1053,49,8.07
+United States,Rain,Night,Warm,801,31,8.66

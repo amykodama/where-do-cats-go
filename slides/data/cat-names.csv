@@ -1,0 +1,739 @@
+name,n_cats,n_countries,countries,name_rank
+Charlie,9,3,"Australia, New Zealand, United Kingdom",1
+Kitty,7,2,"Australia, New Zealand",2
+Bella,6,4,"Australia, New Zealand, United Kingdom, United States",3
+Tiger,6,3,"Australia, New Zealand, United States",3
+Felix,5,3,"Australia, New Zealand, United Kingdom",5
+Jasper,5,2,"Australia, United Kingdom",5
+Max,5,3,"Australia, New Zealand, United Kingdom",5
+Milo,5,3,"Australia, New Zealand, United States",5
+Ruby,5,2,"Australia, New Zealand",5
+Tilly,5,3,"Australia, New Zealand, United Kingdom",5
+Boots,4,3,"Australia, New Zealand, United Kingdom",11
+George,4,3,"Australia, New Zealand, United States",11
+Henry,4,3,"Australia, New Zealand, United Kingdom",11
+Leo,4,1,Australia,11
+Lucy,4,3,"Australia, New Zealand, United Kingdom",11
+Merlin,4,3,"Australia, New Zealand, United Kingdom",11
+Misty,4,2,"Australia, United States",11
+Oscar,4,2,"Australia, New Zealand",11
+Alfie,3,3,"Australia, New Zealand, United Kingdom",19
+Ash,3,2,"Australia, New Zealand",19
+Banjo,3,2,"Australia, United States",19
+Buddy,3,2,"Australia, New Zealand",19
+Casper,3,3,"Australia, New Zealand, United Kingdom",19
+Coco,3,3,"Australia, New Zealand, United Kingdom",19
+Frank,3,3,"Australia, United Kingdom, United States",19
+Gracie,3,3,"New Zealand, United Kingdom, United States",19
+Harry,3,1,Australia,19
+Jinx,3,2,"Australia, New Zealand",19
+Luna,3,3,"Australia, New Zealand, United States",19
+Maggie,3,3,"Australia, New Zealand, United Kingdom",19
+Millie,3,2,"Australia, United Kingdom",19
+Monty,3,2,"Australia, New Zealand",19
+Pepper,3,2,"Australia, New Zealand",19
+Rocky,3,3,"Australia, New Zealand, United States",19
+Rosie,3,2,"Australia, New Zealand",19
+Rupert,3,1,Australia,19
+Smudge,3,3,"Australia, New Zealand, United Kingdom",19
+Sooty,3,2,"Australia, New Zealand",19
+Sylvester,3,3,"Australia, New Zealand, United States",19
+Theo,3,2,"Australia, New Zealand",19
+Toby,3,2,"Australia, New Zealand",19
+Tom,3,2,"Australia, United Kingdom",19
+Ares,2,2,"New Zealand, United Kingdom",43
+Basil,2,2,"Australia, New Zealand",43
+Bear,2,2,"New Zealand, United Kingdom",43
+Bel,2,1,Australia,43
+Benny,2,2,"Australia, United States",43
+Bumbles,2,2,"United Kingdom, United States",43
+Charlotte,2,1,Australia,43
+Cleo,2,1,Australia,43
+Dana,2,2,"Australia, New Zealand",43
+Darcy,2,1,Australia,43
+Delilah,2,1,Australia,43
+Dexter,2,1,United Kingdom,43
+Diesel,2,2,"Australia, New Zealand",43
+Drake,2,1,Australia,43
+Ernie,2,2,"Australia, United Kingdom",43
+Garfield,2,2,"Australia, New Zealand",43
+Ginge,2,2,"New Zealand, United Kingdom",43
+Gus,2,2,"Australia, New Zealand",43
+Hazel,2,2,"Australia, New Zealand",43
+Jack,2,2,"Australia, United States",43
+Jago,2,1,United Kingdom,43
+Jasmine,2,1,Australia,43
+Jax,2,2,"Australia, New Zealand",43
+Jingles,2,2,"New Zealand, United States",43
+Joey,2,2,"Australia, United States",43
+Johnny,2,2,"Australia, United Kingdom",43
+Lilly,2,2,"Australia, New Zealand",43
+Lily,2,2,"Australia, United Kingdom",43
+Loki,2,2,"Australia, New Zealand",43
+Maddie,2,2,"New Zealand, United States",43
+Magic,2,2,"Australia, United Kingdom",43
+Marbles,2,1,Australia,43
+Marley,2,2,"New Zealand, United Kingdom",43
+Martha,2,1,Australia,43
+Midnight,2,2,"Australia, New Zealand",43
+Milly,2,1,Australia,43
+Minnie,2,2,"New Zealand, United States",43
+Missy,2,2,"Australia, United Kingdom",43
+Molly,2,2,"Australia, New Zealand",43
+Moscow,2,2,"Australia, United Kingdom",43
+Nelson,2,1,Australia,43
+Ollie,2,2,"Australia, New Zealand",43
+Pants,2,2,"Australia, United Kingdom",43
+Penny,2,2,"Australia, New Zealand",43
+Picasso,2,2,"Australia, United States",43
+Polly,2,2,"Australia, New Zealand",43
+Reggie,2,2,"United Kingdom, United States",43
+Roger,2,2,"New Zealand, United Kingdom",43
+Rudi,2,1,Australia,43
+Rusty,2,2,"Australia, United Kingdom",43
+Seb,2,2,"New Zealand, United Kingdom",43
+Seth,2,2,"Australia, United States",43
+Shadow,2,2,"Australia, United States",43
+Skittles,2,2,"Australia, New Zealand",43
+Smokey,2,2,"Australia, United States",43
+Soxy,2,1,Australia,43
+Sparkles,2,2,"Australia, United States",43
+Spike,2,2,"United Kingdom, United States",43
+Spot,2,2,"Australia, United Kingdom",43
+Stumpy,2,1,Australia,43
+Sunny,2,2,"Australia, United States",43
+Tara,2,2,"New Zealand, United States",43
+Tasha,2,2,"Australia, New Zealand",43
+Teddy,2,2,"New Zealand, United Kingdom",43
+Thomas,2,2,"Australia, New Zealand",43
+Tigger,2,2,"New Zealand, United Kingdom",43
+Timmy,2,2,"Australia, New Zealand",43
+Tipsy,2,2,"Australia, United Kingdom",43
+Tommy,2,2,"Australia, United Kingdom",43
+Whiskey,2,2,"New Zealand, United Kingdom",43
+Winnie,2,2,"Australia, United Kingdom",43
+Xander,2,2,"Australia, New Zealand",43
+Abba,1,1,United Kingdom,115
+Adele,1,1,Australia,115
+Aggie,1,1,New Zealand,115
+Ajax,1,1,United States,115
+Albert,1,1,Australia,115
+Ali,1,1,Australia,115
+Alice,1,1,New Zealand,115
+Allie,1,1,New Zealand,115
+Ally,1,1,Australia,115
+Alrari,1,1,Australia,115
+AmbaRose,1,1,Australia,115
+Amber,1,1,United Kingdom,115
+Amelia,1,1,Australia,115
+Anakin,1,1,Australia,115
+Angel,1,1,Australia,115
+Annie,1,1,Australia,115
+Anubis,1,1,United States,115
+Apples,1,1,New Zealand,115
+Archie,1,1,New Zealand,115
+Ariel,1,1,Australia,115
+ArohaJools,1,1,New Zealand,115
+Arya,1,1,New Zealand,115
+Asher,1,1,United States,115
+Asibo,1,1,United States,115
+Aslan,1,1,New Zealand,115
+Astro,1,1,Australia,115
+Astryl,1,1,New Zealand,115
+Athena,1,1,United Kingdom,115
+Atik,1,1,Australia,115
+Atticus,1,1,United States,115
+Ava,1,1,New Zealand,115
+Axel,1,1,New Zealand,115
+Aya,1,1,Denmark,115
+Babs,1,1,New Zealand,115
+Baby Kitty ,1,1,United States,115
+Bagheera,1,1,Australia,115
+Bailee,1,1,New Zealand,115
+Balu,1,1,United Kingdom,115
+Bambi,1,1,Australia,115
+Bandit,1,1,Australia,115
+Banzai,1,1,New Zealand,115
+Barnaby,1,1,New Zealand,115
+Barney,1,1,United Kingdom,115
+BB,1,1,Australia,115
+Bean,1,1,United States,115
+Beanie,1,1,United Kingdom,115
+Beatle,1,1,United States,115
+Bela,1,1,United States,115
+BellaBoo,1,1,Australia,115
+BellaII,1,1,New Zealand,115
+BellaIII,1,1,New Zealand,115
+Belle,1,1,Australia,115
+Beluga,1,1,United States,115
+Bentley,1,1,Australia,115
+Bessy,1,1,Australia,115
+Bibi,1,1,Australia,115
+BigFella,1,1,Australia,115
+Biggles,1,1,Australia,115
+Billy,1,1,Australia,115
+Billy Whiskers,1,1,United States,115
+Binky,1,1,United Kingdom,115
+Bits,1,1,United Kingdom,115
+Blackie,1,1,New Zealand,115
+BlueNelson,1,1,New Zealand,115
+Bluey,1,1,Australia,115
+Bo,1,1,Australia,115
+Bob,1,1,Australia,115
+Bobs,1,1,United Kingdom,115
+Bongo,1,1,United States,115
+Bonnie,1,1,New Zealand,115
+Boo,1,1,Australia,115
+BooBooKitty,1,1,United States,115
+Boofy,1,1,Australia,115
+BootsII,1,1,New Zealand,115
+Boris,1,1,United States,115
+BorisdeJong,1,1,New Zealand,115
+Boz,1,1,Australia,115
+Bramble,1,1,New Zealand,115
+Bruce,1,1,Australia,115
+BruceWillisPussington,1,1,Australia,115
+Bruno,1,1,Australia,115
+Buddha,1,1,Australia,115
+Bugsy,1,1,Australia,115
+Bungey,1,1,Australia,115
+Buster,1,1,New Zealand,115
+Buzz,1,1,New Zealand,115
+Caddie,1,1,Australia,115
+Captain America ,1,1,United States,115
+CaptainSoldier,1,1,Australia,115
+Carbonel,1,1,United Kingdom,115
+Carina,1,1,New Zealand,115
+Carmello,1,1,Australia,115
+Carrots,1,1,United Kingdom,115
+Caspian,1,1,Australia,115
+Cat,1,1,Australia,115
+Cat Marshall,1,1,United States,115
+Catniss Everdeen,1,1,United States,115
+Catsby,1,1,New Zealand,115
+Cayden,1,1,United States,115
+Cazador,1,1,New Zealand,115
+Cedar,1,1,United States,115
+Celine,1,1,Australia,115
+Chanel,1,1,Australia,115
+CharlieFrank,1,1,Australia,115
+Chase,1,1,Australia,115
+Cheeky,1,1,Australia,115
+Chess,1,1,New Zealand,115
+Chester,1,1,United States,115
+Chicha,1,1,United States,115
+Chilli,1,1,New Zealand,115
+Chloe,1,1,United Kingdom,115
+ChuckNorris,1,1,Australia,115
+CJ,1,1,United Kingdom,115
+Clancy,1,1,Australia,115
+Claude,1,1,Australia,115
+Clawd,1,1,Australia,115
+Climber,1,1,United States,115
+Coal,1,1,United States,115
+CocoNelson,1,1,New Zealand,115
+Colin,1,1,New Zealand,115
+Collin,1,1,Australia,115
+Conan,1,1,United States,115
+Cookie,1,1,New Zealand,115
+Cornflake,1,1,New Zealand,115
+CornwallLola,1,1,United Kingdom,115
+Cosi,1,1,Australia,115
+Costa,1,1,Australia,115
+Crumpet,1,1,Australia,115
+Cutie-Girl,1,1,New Zealand,115
+Daisy,1,1,Australia,115
+Darkie,1,1,Australia,115
+Dash,1,1,New Zealand,115
+DC,1,1,Australia,115
+Delphi,1,1,New Zealand,115
+DetectiveTeddy,1,1,Australia,115
+Dharma,1,1,Australia,115
+Diamond,1,1,United States,115
+Diamonds,1,1,Australia,115
+Dingo,1,1,New Zealand,115
+Don Carlos,1,1,United States,115
+Donald Fluffypants,1,1,United States,115
+Dory,1,1,United Kingdom,115
+Dotti,1,1,New Zealand,115
+Douglas,1,1,United States,115
+Ebby,1,1,United Kingdom,115
+Eddie,1,1,Australia,115
+Eesti,1,1,Australia,115
+Eldrick,1,1,Australia,115
+Elle,1,1,United States,115
+Ellie,1,1,New Zealand,115
+Elliot,1,1,New Zealand,115
+Elmo,1,1,Australia,115
+Emmy,1,1,United States,115
+Enzo,1,1,Australia,115
+Ewok,1,1,New Zealand,115
+Fairclough,1,1,United Kingdom,115
+FantaPants,1,1,Australia,115
+Fenimore Cooper,1,1,United States,115
+Fergie,1,1,Australia,115
+Fiona,1,1,United States,115
+Fizzgig,1,1,Australia,115
+Flanders,1,1,Australia,115
+Flash,1,1,United Kingdom,115
+Fletcher,1,1,United States,115
+Floss,1,1,New Zealand,115
+Flossie,1,1,Australia,115
+Fonzie,1,1,United Kingdom,115
+Frank_,1,1,United Kingdom,115
+Frankie,1,1,Australia,115
+Franklin,1,1,United States,115
+Freya,1,1,United Kingdom,115
+Friday,1,1,United Kingdom,115
+Fritz,1,1,New Zealand,115
+Frizzle,1,1,Australia,115
+Frosty,1,1,Australia,115
+FrostyNelson,1,1,New Zealand,115
+Fudge,1,1,Australia,115
+Furry,1,1,Australia,115
+GagglesHieronymus,1,1,Australia,115
+Garry,1,1,Australia,115
+Geezer,1,1,Australia,115
+Genie,1,1,Australia,115
+Geordie,1,1,New Zealand,115
+Georgie,1,1,Australia,115
+Gertie,1,1,New Zealand,115
+Gianni,1,1,United States,115
+Gigi,1,1,Australia,115
+Gin,1,1,New Zealand,115
+Gina,1,1,Australia,115
+Gingernut,1,1,New Zealand,115
+GinII,1,1,New Zealand,115
+Gizmo,1,1,Australia,115
+GizmoNelson,1,1,New Zealand,115
+Goldfinger,1,1,Australia,115
+Goliath,1,1,United States,115
+Gomez,1,1,Australia,115
+Gracie L,1,1,United States,115
+Gracie_,1,1,United Kingdom,115
+GracieLouFreebush,1,1,Australia,115
+Greyskull,1,1,New Zealand,115
+Grimm,1,1,Australia,115
+Guinness,1,1,United Kingdom,115
+GusNelson,1,1,New Zealand,115
+Guss,1,1,New Zealand,115
+Gyhjor,1,1,Australia,115
+HaHa,1,1,Australia,115
+Hailey,1,1,United States,115
+Hamish,1,1,Denmark,115
+HappyFeet,1,1,New Zealand,115
+Harley,1,1,United States,115
+Harvey,1,1,New Zealand,115
+Hemingway,1,1,United States,115
+Herman,1,1,United States,115
+Hershey,1,1,United States,115
+Hestor,1,1,Australia,115
+Holly,1,1,Australia,115
+Huffer,1,1,New Zealand,115
+Hunter,1,1,Australia,115
+Iggy,1,1,New Zealand,115
+Imelda,1,1,Australia,115
+Indie,1,1,United Kingdom,115
+InkyNelson,1,1,New Zealand,115
+IronMan,1,1,Australia,115
+Isabel,1,1,Australia,115
+Isobel,1,1,Australia,115
+Ivory,1,1,Australia,115
+Izzie,1,1,New Zealand,115
+JackNelson,1,1,New Zealand,115
+Jamie,1,1,Australia,115
+Jams,1,1,United States,115
+Jazzie,1,1,Australia,115
+Jedda,1,1,Australia,115
+Jello,1,1,United States,115
+Jericho,1,1,Australia,115
+Jess,1,1,New Zealand,115
+Jessie,1,1,United Kingdom,115
+JessieBeau,1,1,Australia,115
+Jessy,1,1,United Kingdom,115
+Jester,1,1,Australia,115
+Jetpack,1,1,United States,115
+Jezebel,1,1,United Kingdom,115
+Jim,1,1,United Kingdom,115
+Jitterbug,1,1,United States,115
+Jones,1,1,Australia,115
+Junior,1,1,United States,115
+Junipurr,1,1,Australia,115
+Justice,1,1,United States,115
+Kagin,1,1,United States,115
+Kallie,1,1,Australia,115
+Kamir,1,1,Australia,115
+Kaos,1,1,New Zealand,115
+Katniss Everdeen,1,1,United States,115
+Katy,1,1,New Zealand,115
+Keegan,1,1,United Kingdom,115
+Kenny,1,1,Australia,115
+Keytuyn,1,1,Australia,115
+KikkiDee,1,1,Australia,115
+Kimy,1,1,New Zealand,115
+Kiri,1,1,New Zealand,115
+Kitten,1,1,Australia,115
+Kitty D,1,1,United States,115
+Kitty-Boy,1,1,United States,115
+KittysaurusRex,1,1,New Zealand,115
+Kramer,1,1,Australia,115
+Kyro,1,1,New Zealand,115
+Lacey,1,1,United States,115
+Lady T,1,1,United Kingdom,115
+Ladybird,1,1,United States,115
+Ladyboyhawke,1,1,United Kingdom,115
+LadyVelvet,1,1,Australia,115
+Laila,1,1,New Zealand,115
+Latte,1,1,Australia,115
+Leila,1,1,Australia,115
+LemonSqueezy,1,1,New Zealand,115
+Lenny,1,1,New Zealand,115
+Leopard,1,1,United States,115
+Lester,1,1,United States,115
+Lexi,1,1,Australia,115
+LibertyBelle,1,1,Australia,115
+Lief,1,1,Australia,115
+Lightening Bugg,1,1,United Kingdom,115
+Lightning,1,1,Australia,115
+Lila,1,1,Australia,115
+Lilliput,1,1,Australia,115
+Lister,1,1,Australia,115
+Little,1,1,United States,115
+Lofty,1,1,Australia,115
+Lola,1,1,United Kingdom,115
+Lorenzo,1,1,New Zealand,115
+LouieTag,1,1,United States,115
+Louis,1,1,Australia,115
+Louise,1,1,Australia,115
+LouisTheBruiser,1,1,Australia,115
+LucarioBlack,1,1,Australia,115
+Lucims,1,1,Australia,115
+Lucky,1,1,United States,115
+Lupe,1,1,United States,115
+Lux,1,1,New Zealand,115
+Mabel,1,1,New Zealand,115
+Maca,1,1,Australia,115
+Macaulay Mccat,1,1,United Kingdom,115
+Maeve,1,1,Australia,115
+Maggie Pickles,1,1,United States,115
+Maisey,1,1,United States,115
+Malachie,1,1,Australia,115
+Mandy,1,1,Australia,115
+Mango,1,1,Australia,115
+Maomao,1,1,New Zealand,115
+MapleSyrup,1,1,Australia,115
+MarcellusWallace,1,1,New Zealand,115
+Marco,1,1,United States,115
+Marmite,1,1,New Zealand,115
+Martha Wayne,1,1,United States,115
+Marty,1,1,New Zealand,115
+Matilda,1,1,Australia,115
+Maverick,1,1,United Kingdom,115
+Maximus,1,1,New Zealand,115
+Maxwell,1,1,United Kingdom,115
+McIvor,1,1,New Zealand,115
+Meesha,1,1,Australia,115
+Meg,1,1,United Kingdom,115
+Meggsie,1,1,Australia,115
+Merlot,1,1,Australia,115
+Merrie,1,1,Canada,115
+Mia,1,1,United States,115
+Mickey,1,1,Australia,115
+Midori,1,1,Australia,115
+Mifty,1,1,United Kingdom,115
+Mika,1,1,Australia,115
+Milfred,1,1,Australia,115
+MilkoMcCavity,1,1,Australia,115
+Milkshakes,1,1,New Zealand,115
+MilliGal,1,1,New Zealand,115
+Mimi,1,1,Australia,115
+Mindy,1,1,United States,115
+Minerva,1,1,New Zealand,115
+Mingo,1,1,Australia,115
+Minnie H,1,1,United States,115
+Minty,1,1,Australia,115
+MissChief,1,1,Australia,115
+Missie,1,1,New Zealand,115
+MissyMitz,1,1,Australia,115
+MissyMoo,1,1,Australia,115
+Misu,1,1,United States,115
+Mittens,1,1,Australia,115
+Mogadon,1,1,New Zealand,115
+Moggy,1,1,Australia,115
+Moka,1,1,New Zealand,115
+Momo,1,1,Australia,115
+MonaLisa,1,1,Australia,115
+MonMon,1,1,Australia,115
+MontyII,1,1,New Zealand,115
+Moochie,1,1,Australia,115
+Morpheus,1,1,United Kingdom,115
+Moses,1,1,New Zealand,115
+Motorcat,1,1,United States,115
+Mowdii,1,1,Australia,115
+Mr.Lucky,1,1,United States,115
+MrGray,1,1,Australia,115
+MrLittleCat,1,1,Australia,115
+MrThomas,1,1,Australia,115
+MrWhiskers,1,1,Australia,115
+Muffin,1,1,New Zealand,115
+MuffinII,1,1,New Zealand,115
+Muggins,1,1,Australia,115
+Multi,1,1,Australia,115
+Mungo,1,1,New Zealand,115
+Murphy,1,1,New Zealand,115
+Muss,1,1,Australia,115
+Mynx,1,1,Australia,115
+Mysti,1,1,Australia,115
+Mystic,1,1,Australia,115
+Nala,1,1,New Zealand,115
+NalaII,1,1,New Zealand,115
+Natasha,1,1,United States,115
+NattyBumpo,1,1,United States,115
+Neil,1,1,United Kingdom,115
+Neko,1,1,New Zealand,115
+NekoII,1,1,New Zealand,115
+NekoMei,1,1,Australia,115
+Nellie,1,1,Australia,115
+Nettle,1,1,United Kingdom,115
+Neva,1,1,United Kingdom,115
+Nia,1,1,United States,115
+Nikki,1,1,United States,115
+Niko,1,1,New Zealand,115
+Nimzy,1,1,New Zealand,115
+Ninja,1,1,Australia,115
+Nola2Tag,1,1,United States,115
+Nougie,1,1,New Zealand,115
+Nugget,1,1,New Zealand,115
+Oatmeal,1,1,United States,115
+Okie,1,1,New Zealand,115
+Oli,1,1,Australia,115
+Oliver,1,1,United States,115
+Onyx,1,1,Australia,115
+Orange,1,1,United States,115
+Oreo,1,1,United States,115
+Oscar J,1,1,United States,115
+Oscar L,1,1,United States,115
+OscarN,1,1,United States,115
+Pablo,1,1,New Zealand,115
+Paloma,1,1,New Zealand,115
+Panda,1,1,New Zealand,115
+Panther,1,1,Australia,115
+Paris,1,1,Australia,115
+Parker,1,1,United States,115
+Patra,1,1,Australia,115
+Paul,1,1,Australia,115
+Paula,1,1,Australia,115
+Peanut,1,1,United States,115
+PeanutR,1,1,United States,115
+Pearl,1,1,Australia,115
+PearlyNelson,1,1,New Zealand,115
+Penelope,1,1,United States,115
+Percy,1,1,New Zealand,115
+Pharos,1,1,New Zealand,115
+Phoenix,1,1,Australia,115
+Picchu,1,1,United States,115
+Pickles,1,1,United States,115
+PiggieSue,1,1,New Zealand,115
+Piper,1,1,United States,115
+Pipi,1,1,New Zealand,115
+Pippin,1,1,Australia,115
+Pixie,1,1,Australia,115
+Polo,1,1,Australia,115
+Poly,1,1,United States,115
+Poppet,1,1,United Kingdom,115
+Poppy,1,1,New Zealand,115
+PoppyII,1,1,New Zealand,115
+PoppyIII,1,1,New Zealand,115
+PoppyIV,1,1,New Zealand,115
+Presley,1,1,New Zealand,115
+Princess,1,1,Australia,115
+Pringle,1,1,United States,115
+Psycho Kitty,1,1,United States,115
+Puds,1,1,Australia,115
+Pumpkin,1,1,United States,115
+Pumpkin Kane,1,1,United States,115
+Purrcy,1,1,United States,115
+Pushkin,1,1,New Zealand,115
+Puss,1,1,Australia,115
+Pusskins,1,1,Australia,115
+PussNelson,1,1,New Zealand,115
+Pussums,1,1,New Zealand,115
+Pussy,1,1,United Kingdom,115
+PussyGalore,1,1,Australia,115
+Raffy,1,1,Australia,115
+Rafiki,1,1,Australia,115
+Raizor,1,1,Australia,115
+Ramses,1,1,Australia,115
+Rascal,1,1,Australia,115
+RedNelson,1,1,New Zealand,115
+Remy,1,1,Australia,115
+Richie,1,1,New Zealand,115
+Riggs,1,1,New Zealand,115
+Ringo,1,1,Australia,115
+Rio,1,1,Australia,115
+Ripley,1,1,Australia,115
+Roady,1,1,United States,115
+Rodger,1,1,Australia,115
+Rodney,1,1,Australia,115
+Rogue,1,1,New Zealand,115
+Ronaldo,1,1,Australia,115
+Roo,1,1,Australia,115
+Rosey,1,1,Australia,115
+RosieII,1,1,New Zealand,115
+Roukus,1,1,United States,115
+Roxi,1,1,Australia,115
+Rufus,1,1,Australia,115
+Rumpy,1,1,Australia,115
+Russel,1,1,United States,115
+Sabbath,1,1,New Zealand,115
+Saffy,1,1,Australia,115
+Sally,1,1,Australia,115
+Samantha,1,1,New Zealand,115
+Sammi,1,1,Australia,115
+Sammy,1,1,Australia,115
+Samson,1,1,Australia,115
+Sandman,1,1,New Zealand,115
+Sandstorm,1,1,United States,115
+Santi,1,1,New Zealand,115
+Sapphire,1,1,Australia,115
+Sasquatch,1,1,United States,115
+Sassy,1,1,Australia,115
+Sativa,1,1,New Zealand,115
+Schnooz,1,1,Australia,115
+Schrodinger,1,1,New Zealand,115
+Schubie,1,1,United States,115
+Scout,1,1,Australia,115
+Scratch,1,1,Australia,115
+Selena,1,1,New Zealand,115
+Selkie,1,1,United States,115
+Senor,1,1,United States,115
+Shadow-Ninja,1,1,New Zealand,115
+Shakespeare,1,1,United States,115
+Shan,1,1,Australia,115
+Sheldon,1,1,United States,115
+Shelly,1,1,Australia,115
+Shmiff,1,1,Australia,115
+Sibelius,1,1,Australia,115
+Siberia,1,1,United Kingdom,115
+Sid,1,1,United Kingdom,115
+Simba,1,1,Australia,115
+Sissy,1,1,Australia,115
+Skitty,1,1,Australia,115
+Skoozie,1,1,Australia,115
+Sky,1,1,New Zealand,115
+Skye,1,1,United Kingdom,115
+SkyII,1,1,New Zealand,115
+Slasher,1,1,Australia,115
+Sleeky,1,1,New Zealand,115
+Small,1,1,Australia,115
+Smattie,1,1,United States,115
+SmokeyLongnose,1,1,United Kingdom,115
+Smudge_,1,1,United Kingdom,115
+SmudgyBum,1,1,New Zealand,115
+Snickerdoodle,1,1,United States,115
+Snifer,1,1,New Zealand,115
+Snowy,1,1,Australia,115
+Snuffles,1,1,New Zealand,115
+Solo,1,1,United States,115
+Sookie,1,1,Australia,115
+Sophia,1,1,New Zealand,115
+SophiePossum,1,1,Australia,115
+Sox,1,1,Australia,115
+Sparkle,1,1,Australia,115
+Sparky,1,1,United Kingdom,115
+Speckles,1,1,New Zealand,115
+Spencer,1,1,United States,115
+Spice,1,1,New Zealand,115
+Spud,1,1,New Zealand,115
+Sputnik,1,1,Australia,115
+Squeak,1,1,Australia,115
+Squeaky,1,1,Australia,115
+Squiggle,1,1,Australia,115
+Stalky,1,1,Australia,115
+Stanley,1,1,Australia,115
+Starbuck,1,1,United States,115
+Stealth,1,1,Australia,115
+Stefano,1,1,Australia,115
+Stella,1,1,New Zealand,115
+Stinkey,1,1,New Zealand,115
+Stinky,1,1,Australia,115
+Stitch,1,1,Australia,115
+Striper,1,1,United States,115
+Subie,1,1,New Zealand,115
+SugarRae,1,1,Australia,115
+Survivor,1,1,United States,115
+Sushi,1,1,Australia,115
+Suss,1,1,New Zealand,115
+Sweetpea,1,1,United States,115
+Sylvia,1,1,Australia,115
+Tabasco,1,1,United States,115
+Tabitha,1,1,New Zealand,115
+Tabs,1,1,New Zealand,115
+Taco,1,1,New Zealand,115
+Tallulah,1,1,United States,115
+TamariAlmond,1,1,New Zealand,115
+Tarzan,1,1,Australia,115
+Tenzing,1,1,New Zealand,115
+Terabyte,1,1,New Zealand,115
+Tex,1,1,United States,115
+ThomasII,1,1,New Zealand,115
+Thornton,1,1,Australia,115
+Tia,1,1,Australia,115
+TigerNelson,1,1,New Zealand,115
+Tigga,1,1,Australia,115
+Tiggy,1,1,Australia,115
+Tilen,1,1,Australia,115
+Timo,1,1,Australia,115
+Tina,1,1,New Zealand,115
+Tippy,1,1,Australia,115
+Tipsie,1,1,Australia,115
+Tobin,1,1,Australia,115
+Todd,1,1,New Zealand,115
+Tonka,1,1,United States,115
+TriceraCat,1,1,New Zealand,115
+Trixie,1,1,Australia,115
+Truffle,1,1,Australia,115
+Truffles,1,1,Australia,115
+Truffula,1,1,Australia,115
+Tui,1,1,New Zealand,115
+Turtle,1,1,United States,115
+Tux,1,1,Australia,115
+Twinkle,1,1,Australia,115
+Tyson,1,1,New Zealand,115
+Unfriendly,1,1,Australia,115
+Uno,1,1,Australia,115
+Venom,1,1,Australia,115
+Vinnie,1,1,New Zealand,115
+Violet Mae,1,1,United States,115
+Wally,1,1,Australia,115
+Weasel,1,1,Australia,115
+Whisky,1,1,Australia,115
+Wiggles,1,1,Australia,115
+Wilfred,1,1,United Kingdom,115
+WillabelleNelson,1,1,New Zealand,115
+Willow,1,1,New Zealand,115
+Willy,1,1,United States,115
+Wilson,1,1,New Zealand,115
+Winston,1,1,New Zealand,115
+Wizzer,1,1,Australia,115
+Worf,1,1,United Kingdom,115
+Yasas,1,1,New Zealand,115
+Yoda,1,1,Australia,115
+Yogi,1,1,Australia,115
+Yoriko,1,1,Australia,115
+Zac,1,1,Australia,115
+Zak,1,1,Australia,115
+Zazzie,1,1,Australia,115
+ZazzieM,1,1,Australia,115
+Zelda,1,1,United States,115
+Zeno,1,1,New Zealand,115
+Zepher,1,1,Australia,115
+Zeus,1,1,New Zealand,115
+ZeusII,1,1,New Zealand,115
+Ziggy,1,1,United States,115
+Ziva,1,1,Australia,115
+Zoe,1,1,Australia,115
+Zoey,1,1,United States,115
+Zorra,1,1,Australia,115
+Zorro,1,1,United States,115
+Zulu,1,1,New Zealand,115

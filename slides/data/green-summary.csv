@@ -1,0 +1,19 @@
+country,green_band,n_cats,n_prey,avg_prey_per_month,pct_hunters,avg_roam_radius_m
+Australia,25 to 50%,134,134,3.15,87,95.6
+Australia,50 to 75%,69,69,2.55,72.7,122.5
+Australia,75% or more,86,85,4.26,83.8,523.3
+Australia,Under 25%,153,152,2.25,80.9,109.5
+Canada,25 to 50%,1,1,4,100,41.4
+Denmark,25 to 50%,1,1,4,100,200
+Denmark,75% or more,1,0,NA,NA,174
+New Zealand,25 to 50%,42,30,5.27,89.2,90.8
+New Zealand,50 to 75%,101,56,4.12,72.6,108.9
+New Zealand,75% or more,83,52,5.56,92.1,168.8
+New Zealand,Under 25%,6,5,11.8,100,111.5
+United Kingdom,25 to 50%,18,18,3.94,83.3,142.4
+United Kingdom,50 to 75%,29,28,3.2,100,99.1
+United Kingdom,75% or more,48,48,4.45,87.8,188.9
+United Kingdom,Under 25%,7,7,0.57,50,77.5
+United States,25 to 50%,10,10,2.5,70,159.7
+United States,50 to 75%,23,23,4.96,78.3,124.4
+United States,75% or more,116,108,4.16,75.9,128.8
