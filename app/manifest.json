@@ -4397,25 +4397,34 @@
   },
   "files": {
     "app.R": {
-      "checksum": "7228cf70565d5407b9d7adb93c81bf1b"
+      "checksum": "abb94e2da222c421bb19efc8cd7ee85c"
     },
     "data/cat-names.csv": {
       "checksum": "c06848490517e0a78825349c85cfe054"
     },
     "data/cats.csv": {
-      "checksum": "743233a48c12d9f648d8976356a48600"
+      "checksum": "8fb3460408e39a6416e81754dff3b93d"
     },
     "data/country-summary.csv": {
       "checksum": "0a3e9d759a746621b08ba105785bb9ff"
     },
     "data/gps.csv.gz": {
-      "checksum": "73e77f60c61276608db73043ce6a734d"
+      "checksum": "7dc949e4e2ba4648150f39bc32acef02"
+    },
+    "data/green-summary.csv": {
+      "checksum": "a44fd3de0c066b4b37fd09db39acc346"
     },
     "data/hourly-activity.csv": {
       "checksum": "309936c7c2076b3d6b92b1f9abb5f461"
     },
+    "data/prey-distribution.csv": {
+      "checksum": "8ba260ccca133f1eb66345ec4f5a391b"
+    },
     "data/weather-activity.csv": {
       "checksum": "73f5189a818390984df62fbfc15bf633"
+    },
+    "www/cat-door.jpg": {
+      "checksum": "25be92f89a9cbca1ab494e2eae22b926"
     }
   },
   "users": null
