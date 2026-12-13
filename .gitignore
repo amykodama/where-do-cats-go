@@ -12,6 +12,9 @@
 data/raw/*
 !data/raw/SOURCES.md
 
+# Original photos with location metadata
+*.HEIC
+
 # Course handouts
 final-portfolio-details.*
 
