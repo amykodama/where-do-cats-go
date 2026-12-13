@@ -259,6 +259,7 @@ ui <- page_navbar(
       p("Zanaga D, et al. (2022). ESA WorldCover 10 m 2021 v200.", a("doi:10.5281/zenodo.7254221", href = "https://doi.org/10.5281/zenodo.7254221")),
       p("OpenStreetMap contributors. Map data available under the Open Database License.",
         a("openstreetmap.org/copyright", href = "https://www.openstreetmap.org/copyright")),
+      p("Slideshow:", a("Where Do Cats Go? slides", href = "https://01a26d7f-79ee-36f4-5e56-978e3119f305.share.connect.posit.cloud/")),
       p("Source code:", a("github.com/amykodama/where-do-cats-go", href = "https://github.com/amykodama/where-do-cats-go"))
     )
   )
