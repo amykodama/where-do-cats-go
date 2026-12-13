@@ -249,7 +249,7 @@ ui <- page_navbar(
         tags$li("Hunting, prey, and hours indoors are owner-reported, and owners only see the prey that comes home."),
         tags$li("Each cat was tracked for about a week, in different seasons in different countries."),
         tags$li("Weather is modeled on a grid of about 10 km, and the place data describe 2021 and today, not 2013 to 2017."),
-        tags$li("To protect the volunteers' privacy, the app shows neighborhoods but no addresses, and the map stops zooming at street level.")
+        tags$li("To protect the volunteers' privacy, the app shows neighborhoods but no addresses, and the map adds no detail beyond street level.")
       ),
       h5("References"),
       p("Kays R, Dunn RR, Parsons AW, Mcdonald B, Perkins T, Powers S, Shell L, McDonald JL, Cole H, Kikillus H, Woods L,
@@ -346,7 +346,7 @@ server <- function(input, output, session) {
       p(class = "text-muted", paste0(cat_row$neighborhood, ", ", cat_row$country, " (", str_to_lower(cat_row$setting), ")")),
       tags$table(
         class = "profile-table",
-        profile_row("Age", if (is.na(cat_row$age_years)) "Unknown" else paste(cat_row$age_years, "years")),
+        profile_row("Age", if (is.na(cat_row$age_years)) "Unknown" else paste(cat_row$age_years, if_else(cat_row$age_years == 1, "year", "years"))),
         profile_row("Sex", coalesce(cat_row$sex, "Unknown")),
         profile_row("Hunts", case_when(is.na(cat_row$hunts) ~ "Unknown",
                                        cat_row$hunts ~ paste0("Yes, about ", coalesce(cat_row$prey_per_month, 0), " prey per month"),
@@ -369,8 +369,9 @@ server <- function(input, output, session) {
   })
 
   output$map <- renderLeaflet({
-    base_map <- leaflet(options = leafletOptions(maxZoom = 16)) |>
-      addProviderTiles(providers$Esri.WorldGrayCanvas)
+    base_map <- leaflet(options = leafletOptions(maxZoom = 19)) |>
+      addProviderTiles(providers$Esri.WorldGrayCanvas,
+                       options = providerTileOptions(maxNativeZoom = 16, maxZoom = 19))
 
     if (nrow(selected_cat()) == 1) {
       cat_row <- selected_cat()
@@ -389,7 +390,8 @@ server <- function(input, output, session) {
         addCircleMarkers(lng = cat_row$home_lon, lat = cat_row$home_lat, radius = 9, color = "#191919",
                          weight = 2, fillOpacity = 0, label = "Home") |>
         addLegend("bottomright", colors = c("#f2a600", "#6a4ce2", "#ec4647"),
-                  labels = c("Day", "Night", "Longest trip"), opacity = 1, title = cat_row$name)
+                  labels = c("Day", "Night", "Longest trip"), opacity = 1, title = cat_row$name) |>
+        fitBounds(min(track$lon), min(track$lat), max(track$lon), max(track$lat))
     } else {
       selection <- filtered_cats()
       validate(need(nrow(selection) > 0, "No cats match these filters."))
