@@ -102,7 +102,7 @@ gps_clean <- gps |>
             dist_home_m = round(dist_home_m, 1),
             step_m = round(step_m, 1),
             gap_min = round(gap_min, 2),
-            solar_hour = round(solar_hour, 2),
+            solar_hour = floor(solar_hour * 100) / 100,
             daylight, temperature_c, precip_mm, wind_kmh, cloud_pct)
 
 movement <- gps_clean |>
