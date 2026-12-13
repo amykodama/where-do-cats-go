@@ -90,8 +90,8 @@ ui <- page_navbar(
   window_title = "Where Do Cats Go?",
   fillable = FALSE,
   theme = bs_theme(version = 5, primary = "#257de0", bg = "#fffbea", fg = "#3d2c22",
-                   base_font = font_google("Playpen Sans"), heading_font = font_google("Fontdiner Swanky"),
-                   font_scale = 0.95, "headings-color" = "#de6a8c",
+                   base_font = font_google("Unkempt"), heading_font = font_google("Fontdiner Swanky"),
+                   font_scale = 1.15, "headings-color" = "#de6a8c",
                    "card-bg" = "#ffffff", "card-border-radius" = "16px"),
   header = tags$style(HTML("
     .navbar-brand, .card-header { color: #de6a8c; font-family: 'Fontdiner Swanky', Georgia, serif; }
